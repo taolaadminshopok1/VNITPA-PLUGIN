@@ -1,0 +1,86 @@
+name: VNITPA
+version: '${project.version}'
+main: com.vnitpa.VniTpaPlugin
+api-version: '1.20'
+description: Showcase-grade TPA plugin with smooth 3D Display teleport VFX
+authors:
+  - VNITPA
+
+commands:
+  tpa:
+    description: Send a teleport request to a player
+    usage: /tpa <player>
+    permission: vnitpa.use
+  tpahere:
+    description: Request a player to teleport to you
+    usage: /tpahere <player>
+    permission: vnitpa.use
+  tpaccept:
+    description: Accept a pending teleport request
+    usage: /tpaccept [player]
+    permission: vnitpa.use
+  tpdeny:
+    description: Deny a pending teleport request
+    usage: /tpdeny [player]
+    permission: vnitpa.use
+  tpcancel:
+    description: Cancel your outgoing request or active warmup
+    usage: /tpcancel
+    permission: vnitpa.use
+  tptoggle:
+    description: Toggle incoming teleport requests
+    usage: /tptoggle
+    permission: vnitpa.use
+  vnitpa:
+    description: VNITPA showcase, VFX selector, and admin controls
+    usage: /vnitpa <gui|preview|vfx|reload|status|style>
+    aliases:
+      - tpavfx
+
+permissions:
+  vnitpa.use:
+    description: Use core TPA commands, VFX toggle, and style GUI
+    default: true
+  vnitpa.preview:
+    description: Preview teleport VFX presets without teleporting
+    default: true
+  vnitpa.bypass.cooldown:
+    description: Bypass TPA command cooldown
+    default: op
+  vnitpa.bypass.warmup:
+    description: Bypass TPA warmup delay
+    default: op
+  vnitpa.admin:
+    description: Full admin access for reload, status, and setting player styles
+    default: op
+    children:
+      vnitpa.preview: true
+      vnitpa.style.*: true
+  vnitpa.style.*:
+    description: Access all teleport VFX presets
+    default: op
+    children:
+      vnitpa.style.rift: true
+      vnitpa.style.sigil: true
+      vnitpa.style.solar: true
+      vnitpa.style.frost: true
+      vnitpa.style.phantom: true
+      vnitpa.style.chrono: true
+  vnitpa.style.rift:
+    description: Use the RIFT (Dimensional Tear) VFX preset
+    default: true
+  vnitpa.style.sigil:
+    description: Use the SIGIL (Arcane Rune Circle) VFX preset
+    default: op
+  vnitpa.style.solar:
+    description: Use the SOLAR (Astral Beam) VFX preset
+    default: op
+  vnitpa.style.frost:
+    description: Use the FROST (Cryo Domain) VFX preset
+    default: op
+  vnitpa.style.phantom:
+    description: Use the PHANTOM (Wraith Slipstream) VFX preset
+    default: op
+  vnitpa.style.chrono:
+    description: Use the CHRONO (Clockwork Shift) VFX preset
+    default: op

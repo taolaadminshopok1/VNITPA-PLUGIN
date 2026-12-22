@@ -1,0 +1,54 @@
+# Language: en | vi
+language: en
+
+tpa:
+  # Request expiry in seconds
+  request-expire-seconds: 60
+  # Cooldown between outgoing requests in seconds
+  cooldown-seconds: 10
+  # Warmup duration in ticks (60 ticks = 3.0 seconds)
+  warmup-ticks: 60
+  # Cancel warmup if XYZ distance exceeds this threshold (yaw/pitch ignored)
+  move-threshold-blocks: 0.35
+  # Cancel warmup on player damage
+  cancel-on-damage: true
+  # Preload target chunk asynchronously when warmup begins
+  preload-chunk: true
+
+vfx:
+  enabled: true
+  # Default preset for players without a selected style
+  default-preset: RIFT
+  # Transform update cadence in ticks (2-3 recommended for smooth interpolation)
+  update-interval-ticks: 2
+  # Client display interpolation duration in ticks (2-3 recommended)
+  interpolation-ticks: 2
+  # Client display teleport duration in ticks (2-3 recommended)
+  teleport-interpolation-ticks: 2
+  # Per-viewer culling radius in blocks
+  view-distance: 32.0
+  # Max concurrent VFX sessions server-wide
+  max-concurrent-sessions: 16
+  # Preview command cooldown in seconds
+  preview-cooldown-seconds: 5
+  # Terrain snapping search range (+/- blocks)
+  terrain-snap-range: 1.5
+  # Duration of arrival shockwave in ticks
+  arrival-ticks: 18
+  # Duration of departure ghost in ticks
+  departure-ghost-ticks: 12
+  # Duration of cancel fizzle in ticks
+  fizzle-ticks: 6
+  # Dynamic LOD scaling thresholds
+  lod:
+    soft-session-threshold: 6
+    hard-session-threshold: 12
+    soft-mspt-threshold: 35.0
+    hard-mspt-threshold: 45.0
+    min-scale: 0.25
+  sound:
+    enabled: true
+    master-volume: 0.85
+  hud:
+    action-bar: true
+    title: true
